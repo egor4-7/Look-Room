@@ -6,20 +6,21 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Примерка" />
-  <meta name="theme-color" content="#121215" />
+  <meta name="theme-color" content="#0d0d10" />
   <title>Примерка & Копилка</title>
   <style>
     :root {
-      --bg: #121215;
-      --surface: rgba(30, 30, 36, 0.86);
-      --card: rgba(255, 255, 255, 0.08);
+      --bg: #0d0d10;
+      --glass: rgba(28, 28, 34, 0.72);
+      --glass-strong: rgba(36, 36, 44, 0.85);
       --border: rgba(255, 255, 255, 0.14);
+      --border-light: rgba(255, 255, 255, 0.24);
       --text: #f5f5f7;
-      --muted: rgba(245, 245, 247, 0.62);
+      --muted: rgba(245, 245, 247, 0.6);
       --accent: #ff4d6d;
-      --accent-2: #5e60ce;
-      --safe-top: env(safe-area-inset-top, 14px);
-      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --accent-2: #6366f1;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 14px);
     }
 
     * {
@@ -33,7 +34,10 @@
       height: 100%;
       min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(255, 77, 109, 0.18), transparent 44%),
+        var(--bg);
       color: var(--text);
       overflow: hidden;
     }
@@ -42,13 +46,35 @@
       max-width: 480px;
       height: 100dvh;
       margin: 0 auto;
-      padding: calc(var(--safe-top) + 8px) 16px calc(var(--safe-bottom) + 12px);
+      padding: calc(var(--safe-top) + 6px) 14px calc(var(--safe-bottom) + 10px);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    /* Верхняя панель */
+    /* Встроенные SVG иконки */
+    .ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .ico-lg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Верхняя панель Liquid Glass */
     .topbar {
       display: flex;
       align-items: center;
@@ -57,24 +83,20 @@
       flex-shrink: 0;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .brand h1 {
       margin: 0;
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
     }
 
     .mode-pills {
       display: flex;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       padding: 3px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border);
     }
 
@@ -84,35 +106,47 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .mode-pill.active {
-      background: #ffffff;
-      color: #121215;
-    }
-
-    .stash-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 7px 11px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 11px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
+      transition: all 0.22s ease;
+    }
+
+    .mode-pill.active {
+      background: #ffffff;
+      color: #111115;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .stash-btn {
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease;
+    }
+
+    .stash-btn:active {
+      transform: scale(0.95);
     }
 
     .stash-count {
       background: var(--accent);
       color: #fff;
       font-size: 11px;
+      font-weight: 700;
       padding: 1px 6px;
       border-radius: 99px;
     }
@@ -122,14 +156,14 @@
       position: relative;
       flex: 1;
       min-height: 0;
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 20%, rgba(94, 96, 206, 0.22), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(255, 77, 109, 0.18), transparent 55%),
-        #1b1b20;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+        radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.16), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(255, 77, 109, 0.14), transparent 55%),
+        #17171c;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       touch-action: none;
     }
 
@@ -157,18 +191,26 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 28px;
       pointer-events: none;
-      gap: 8px;
+      gap: 10px;
     }
 
     .empty-hint.hidden {
       display: none;
     }
 
-    .empty-icon {
-      font-size: 38px;
-      margin-bottom: 4px;
+    .empty-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
     .empty-title {
@@ -177,13 +219,13 @@
     }
 
     .empty-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       max-width: 260px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
-    /* Плавающие кнопки поверх холста */
+    /* Плавающие капсулы поверх холста */
     .canvas-hud-top {
       position: absolute;
       top: 12px;
@@ -192,24 +234,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
     }
 
     .hud-chip {
       pointer-events: auto;
-      background: rgba(18, 18, 21, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
+      background: rgba(18, 18, 24, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-light);
       color: #fff;
       font-size: 12px;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 99px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
+      transition: transform 0.15s ease, background 0.2s;
+    }
+
+    .hud-chip:active {
+      transform: scale(0.94);
     }
 
     .hud-chip.recording {
@@ -217,30 +271,79 @@
       border-color: transparent;
     }
 
-    /* Панель точной подстройки выбранного предмета */
+    .hud-chip.active {
+      background: rgba(99, 102, 241, 0.85);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Панель настроек с Liquid Glass и вкладками (Посадка / Объём 3D) */
     .adjust-bar {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       flex-shrink: 0;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .subtabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .subtabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .subtab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .subtab-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .hint-pill {
+      font-size: 10.5px;
+      color: var(--muted);
     }
 
     .sliders-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 12px;
+      gap: 8px 14px;
+    }
+
+    .sliders-grid.hidden {
+      display: none;
     }
 
     .slider-item {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .slider-label {
@@ -248,6 +351,12 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--muted);
+    }
+
+    .slider-label span:last-child {
+      color: #fff;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
     input[type="range"] {
@@ -262,34 +371,42 @@
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
+    /* 4 ровные кнопки инструментов в ряд */
     .quick-tools {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
     }
 
     .tool-btn {
-      flex: 1;
-      white-space: nowrap;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 7px 8px;
-      border-radius: 10px;
+      padding: 7px 4px;
+      border-radius: 12px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.12s ease, background 0.2s;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.95);
     }
 
     .tool-btn.active {
-      background: rgba(255, 77, 109, 0.24);
+      background: rgba(255, 77, 109, 0.25);
       border-color: var(--accent);
       color: #fff;
     }
@@ -297,50 +414,54 @@
     /* Нижние главные кнопки */
     .actions-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.15fr;
+      grid-template-columns: 1fr 1.15fr 1fr;
       gap: 8px;
       flex-shrink: 0;
     }
 
     .main-btn {
       border: none;
-      border-radius: 15px;
-      padding: 12px 10px;
-      font-size: 13px;
+      border-radius: 16px;
+      padding: 12px 8px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       transition: transform 0.12s ease;
     }
 
     .main-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .btn-bg {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
     }
 
     .btn-item {
-      background: var(--accent-2);
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
       color: #fff;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
     }
 
     .btn-save {
-      background: var(--accent);
+      background: linear-gradient(135deg, #ff4d6d, #e11d48);
       color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.35);
     }
 
     /* Шторка Копилки */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
@@ -360,10 +481,12 @@
       width: 100%;
       max-width: 480px;
       max-height: 84dvh;
-      background: #1a1a1f;
+      background: rgba(24, 24, 30, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
       color: var(--text);
-      border-top: 1px solid var(--border);
-      border-radius: 26px 26px 0 0;
+      border-top: 1px solid var(--border-light);
+      border-radius: 28px 28px 0 0;
       padding: 18px 16px calc(var(--safe-bottom) + 18px);
       display: flex;
       flex-direction: column;
@@ -388,13 +511,16 @@
     }
 
     .close-btn {
-      border: none;
+      border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .stash-grid {
@@ -408,7 +534,7 @@
     .stash-card {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -449,28 +575,30 @@
       border: none;
       background: rgba(255, 77, 109, 0.18);
       color: #ff758f;
-      border-radius: 6px;
-      padding: 3px 7px;
+      border-radius: 7px;
+      padding: 4px 8px;
       font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .toast {
       position: fixed;
-      top: calc(var(--safe-top) + 54px);
+      top: calc(var(--safe-top) + 52px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: rgba(255, 255, 255, 0.94);
-      color: #121215;
+      color: #111115;
       padding: 8px 14px;
       border-radius: 99px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: 0.25s;
       z-index: 60;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -484,12 +612,21 @@
     <header class="topbar">
       <div class="brand">
         <h1>Примерка</h1>
-        <div class="mode-pills">
-          <button class="mode-pill active" data-mode="clothes">👕 Образ</button>
-          <button class="mode-pill" data-mode="room">🛋 Комната</button>
-        </div>
       </div>
+
+      <div class="mode-pills">
+        <button class="mode-pill active" data-mode="clothes">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+          Образ
+        </button>
+        <button class="mode-pill" data-mode="room">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>
+          Комната
+        </button>
+      </div>
+
       <button class="stash-btn" id="openStashBtn">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
         Копилка <span class="stash-count" id="stashCount">0</span>
       </button>
     </header>
@@ -499,32 +636,64 @@
       <canvas id="tryonCanvas"></canvas>
 
       <div class="empty-hint" id="emptyHint">
-        <div class="empty-icon" id="emptyIcon">👕</div>
+        <div class="empty-badge" id="emptyIcon">
+          <svg class="ico-lg" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
         <div class="empty-title" id="emptyTitle">Примерьте вещь или образ</div>
         <div class="empty-sub" id="emptySub">
-          Загрузите своё фото (или включите камеру), а затем добавьте картинку одежды из магазина или Pinterest
+          Загрузите своё фото или включите камеру, затем добавьте вещь из магазина или Pinterest
         </div>
       </div>
 
       <div class="canvas-hud-top">
-        <button class="hud-chip" id="cameraToggleBtn">📷 Камера</button>
-        <button class="hud-chip" id="snapCameraBtn" style="display:none;">📸 Снять кадр</button>
-        <button class="hud-chip" id="clearCanvasBtn">↺ Сброс</button>
+        <div class="hud-group">
+          <button class="hud-chip" id="cameraToggleBtn">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span id="camText">Камера</span>
+          </button>
+          <button class="hud-chip" id="snapCameraBtn" style="display:none;">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+            Снять
+          </button>
+          <button class="hud-chip" id="gridToggleBtn" title="Сетка перспективы пола/тела">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+            Сетка
+          </button>
+        </div>
+
+        <button class="hud-chip" id="clearCanvasBtn">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Сброс
+        </button>
       </div>
     </main>
 
     <section class="adjust-bar">
-      <div class="sliders-grid">
+      <div class="subtabs-row">
+        <div class="subtabs">
+          <button class="subtab-btn active" data-subtab="fit">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Посадка
+          </button>
+          <button class="subtab-btn" data-subtab="volume">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Объём и 3D
+          </button>
+        </div>
+        <span class="hint-pill" id="subtabHint">Размер и угол</span>
+      </div>
+
+      <div class="sliders-grid" id="panelFit">
         <div class="slider-item">
           <div class="slider-label"><span>Размер</span><span id="scaleVal">100%</span></div>
-          <input type="range" id="scaleSlider" min="20" max="240" value="100" />
+          <input type="range" id="scaleSlider" min="15" max="240" value="100" />
         </div>
         <div class="slider-item">
           <div class="slider-label"><span>Поворот</span><span id="rotVal">0°</span></div>
           <input type="range" id="rotSlider" min="-180" max="180" value="0" />
         </div>
         <div class="slider-item">
-          <div class="slider-label"><span>Яркость вещи</span><span id="brightVal">100%</span></div>
+          <div class="slider-label"><span>Яркость</span><span id="brightVal">100%</span></div>
           <input type="range" id="brightSlider" min="50" max="150" value="100" />
         </div>
         <div class="slider-item">
@@ -533,18 +702,58 @@
         </div>
       </div>
 
+      <div class="sliders-grid hidden" id="panelVolume">
+        <div class="slider-item">
+          <div class="slider-label"><span>Ракурс в глубину</span><span id="yawVal">0°</span></div>
+          <input type="range" id="yawSlider" min="-55" max="55" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-label"><span>Наклон плоскости</span><span id="tiltVal">0°</span></div>
+          <input type="range" id="tiltSlider" min="-45" max="45" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-label"><span>Объём / Изгиб</span><span id="wrapVal">0%</span></div>
+          <input type="range" id="wrapSlider" min="0" max="100" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-label"><span>Тень контакта</span><span id="shadowDepthVal">45%</span></div>
+          <input type="range" id="shadowDepthSlider" min="0" max="100" value="45" />
+        </div>
+      </div>
+
       <div class="quick-tools">
-        <button class="tool-btn" id="cutWhiteBtn" title="Убрать светлый/однотонный фон по краям">✂️ Убрать фон</button>
-        <button class="tool-btn" id="flipBtn">⇄ Отразить</button>
-        <button class="tool-btn" id="shadowBtn">◐ Тень</button>
-        <button class="tool-btn" id="delItemBtn">🗑 Убрать вещь</button>
+        <button class="tool-btn" id="cutWhiteBtn">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          Без фона
+        </button>
+        <button class="tool-btn" id="flipBtn">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          Отразить
+        </button>
+        <button class="tool-btn" id="shadowBtn">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+          Тень
+        </button>
+        <button class="tool-btn" id="delItemBtn">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Удалить
+        </button>
       </div>
     </section>
 
     <footer class="actions-row">
-      <button class="main-btn btn-bg" id="pickBgBtn">🖼 Фон / Фото</button>
-      <button class="main-btn btn-item" id="pickItemBtn">+ Вещь / Мебель</button>
-      <button class="main-btn btn-save" id="saveStashBtn">💾 В копилку</button>
+      <button class="main-btn btn-bg" id="pickBgBtn">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Фон / Фото
+      </button>
+      <button class="main-btn btn-item" id="pickItemBtn">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Вещь / Мебель
+      </button>
+      <button class="main-btn btn-save" id="saveStashBtn">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        В копилку
+      </button>
     </footer>
 
     <input type="file" id="bgInput" accept="image/*" hidden />
@@ -555,7 +764,9 @@
   <aside class="drawer" id="stashDrawer">
     <div class="drawer-head">
       <h2>Моя копилка примерок</h2>
-      <button class="close-btn" id="closeStashBtn">✕</button>
+      <button class="close-btn" id="closeStashBtn">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="stash-grid" id="stashGrid"></div>
   </aside>
@@ -574,6 +785,7 @@
     let bgImage = null;
     let cameraActive = false;
     let mediaStream = null;
+    let showGrid = false;
 
     let items = [];
     let selectedIndex = -1;
@@ -583,11 +795,20 @@
     let initialPinchDist = null;
     let initialPinchScale = 1;
 
+    let deviceTilt = { gamma: 0, beta: 0 };
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma !== null && e.beta !== null) {
+        deviceTilt.gamma = Math.max(-25, Math.min(25, e.gamma));
+        deviceTilt.beta = Math.max(-25, Math.min(25, e.beta - 45));
+        if (items.length) render();
+      }
+    });
+
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
 
     function resizeCanvas() {
@@ -600,18 +821,33 @@
     }
     window.addEventListener('resize', resizeCanvas);
 
+    document.querySelectorAll('.subtab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.subtab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.subtab;
+        document.getElementById('panelFit').classList.toggle('hidden', tab !== 'fit');
+        document.getElementById('panelVolume').classList.toggle('hidden', tab !== 'volume');
+        document.getElementById('subtabHint').textContent =
+          tab === 'fit' ? 'Размер и угол' : 'Перспектива и облегание';
+      });
+    });
+
+    const svgShirt = '<svg class="ico-lg" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>';
+    const svgSofa = '<svg class="ico-lg" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>';
+
     document.querySelectorAll('.mode-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.mode-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         currentMode = btn.dataset.mode;
 
-        document.getElementById('emptyIcon').textContent = currentMode === 'clothes' ? '👕' : '🛋';
+        document.getElementById('emptyIcon').innerHTML = currentMode === 'clothes' ? svgShirt : svgSofa;
         document.getElementById('emptyTitle').textContent =
           currentMode === 'clothes' ? 'Примерьте вещь или образ' : 'Примерьте мебель в комнате';
         document.getElementById('emptySub').textContent =
           currentMode === 'clothes'
-            ? 'Загрузите своё фото (или включите камеру), а затем добавьте картинку одежды из магазина или Pinterest'
+            ? 'Загрузите своё фото или включите камеру, затем добавьте вещь из магазина или Pinterest'
             : 'Сфотографируйте комнату или выберите фото из галереи, затем добавьте диван, лампу или декор';
       });
     });
@@ -657,7 +893,7 @@
       if (!file) return;
       const img = await loadImageFromFile(file);
       const rect = stageWrap.getBoundingClientRect();
-      const maxDim = Math.min(rect.width, rect.height) * 0.55;
+      const maxDim = Math.min(rect.width, rect.height) * 0.52;
       const ratio = Math.min(maxDim / img.width, maxDim / img.height, 1);
 
       const off = document.createElement('canvas');
@@ -673,21 +909,70 @@
         scale: ratio,
         rotation: 0,
         flipX: false,
-        shadow: currentMode === 'room',
+        shadow: true,
+        shadowDepth: 45,
         brightness: 100,
         alpha: 100,
+        yaw: 0,
+        tilt: 0,
+        wrap: currentMode === 'clothes' ? 20 : 0,
         bgRemoved: false
       });
       selectedIndex = items.length - 1;
       syncSliders();
       updateEmptyHint();
       render();
-      showToast('Двигайте пальцем, масштаб — двумя пальцами или ползунком');
+      showToast('Нажмите «Без фона» или откройте «Объём и 3D»');
       e.target.value = '';
     });
 
+    const gridToggleBtn = document.getElementById('gridToggleBtn');
+    gridToggleBtn.addEventListener('click', () => {
+      showGrid = !showGrid;
+      gridToggleBtn.classList.toggle('active', showGrid);
+      render();
+    });
+
+    function drawPerspectiveGrid(w, h) {
+      if (!showGrid) return;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+      ctx.lineWidth = 1;
+
+      if (currentMode === 'room') {
+        const horizonY = h * 0.42;
+        const vanishX = w * 0.5;
+        for (let i = 0; i <= 6; i++) {
+          const t = i / 6;
+          const y = horizonY + (h - horizonY) * (t * t);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        for (let i = -4; i <= 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(vanishX + i * 24, horizonY);
+          ctx.lineTo(vanishX + i * 160, h);
+          ctx.stroke();
+        }
+      } else {
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(w / 2, h * 0.12);
+        ctx.lineTo(w / 2, h * 0.88);
+        ctx.moveTo(w * 0.2, h * 0.34);
+        ctx.lineTo(w * 0.8, h * 0.34);
+        ctx.moveTo(w * 0.25, h * 0.56);
+        ctx.lineTo(w * 0.75, h * 0.56);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     const cameraToggleBtn = document.getElementById('cameraToggleBtn');
     const snapCameraBtn = document.getElementById('snapCameraBtn');
+    const camText = document.getElementById('camText');
 
     async function startCamera() {
       try {
@@ -701,12 +986,12 @@
         cameraActive = true;
         bgImage = null;
         cameraToggleBtn.classList.add('recording');
-        cameraToggleBtn.textContent = '⏹ Выкл. камеру';
+        camText.textContent = 'Стоп';
         snapCameraBtn.style.display = 'flex';
         updateEmptyHint();
         render();
       } catch (err) {
-        showToast('Нет доступа к камере — загрузите фото из галереи');
+        showToast('Нет доступа к камере — выберите фото из галереи');
       }
     }
 
@@ -718,7 +1003,7 @@
       videoEl.style.display = 'none';
       cameraActive = false;
       cameraToggleBtn.classList.remove('recording');
-      cameraToggleBtn.textContent = '📷 Камера';
+      camText.textContent = 'Камера';
       snapCameraBtn.style.display = 'none';
       updateEmptyHint();
     }
@@ -742,7 +1027,7 @@
         render();
         showToast('Кадр зафиксирован');
       };
-      img.src = snap.toDataURL('image/jpeg', 0.9);
+      img.src = snap.toDataURL('image/jpeg', 0.92);
     });
 
     function removeBackdropFloodFill(item) {
@@ -761,12 +1046,7 @@
       const imgData = cctx.getImageData(0, 0, w, h);
       const d = imgData.data;
 
-      const corners = [
-        0,
-        (w - 1) * 4,
-        ((h - 1) * w) * 4,
-        ((h - 1) * w + (w - 1)) * 4
-      ];
+      const corners = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h - 1) * w + (w - 1)) * 4];
       let r0 = 0, g0 = 0, b0 = 0;
       corners.forEach((idx) => {
         r0 += d[idx];
@@ -775,7 +1055,7 @@
       });
       r0 /= 4; g0 /= 4; b0 /= 4;
 
-      const tolerance = 46;
+      const tolerance = 48;
       const visited = new Uint8Array(w * h);
       const stack = [0, w - 1, (h - 1) * w, h * w - 1];
 
@@ -806,6 +1086,44 @@
       item.bgRemoved = true;
     }
 
+    function drawVolumetricItem(it) {
+      const iw = it.canvas.width;
+      const ih = it.canvas.height;
+      const slices = 28;
+      const sliceW = iw / slices;
+
+      const yawRad = (it.yaw * Math.PI) / 180;
+      const tiltRad = (it.tilt * Math.PI) / 180;
+      const wrapFactor = it.wrap / 100;
+
+      const foreshortenX = Math.max(0.35, Math.cos(yawRad));
+
+      for (let i = 0; i < slices; i++) {
+        const t = (i + 0.5) / slices;
+        const normX = (t - 0.5) * 2;
+
+        const perspScaleY = 1 + normX * Math.sin(yawRad) * 0.28 - Math.abs(Math.sin(tiltRad)) * 0.12;
+        const arcOffsetY = -Math.cos(normX * (Math.PI / 2)) * wrapFactor * (ih * 0.08);
+        const skewY = normX * Math.tan(tiltRad) * (iw * 0.22);
+
+        const sx = i * sliceW;
+        const dx = (-iw / 2 + i * sliceW) * foreshortenX;
+        const dw = sliceW * foreshortenX + 0.6;
+        const dh = ih * perspScaleY;
+        const dy = -dh / 2 + arcOffsetY + skewY;
+
+        ctx.drawImage(it.canvas, sx, 0, sliceW, ih, dx, dy, dw, dh);
+
+        if (wrapFactor > 0.02) {
+          const edgeShade = Math.pow(Math.abs(normX), 1.7) * wrapFactor * 0.34;
+          if (edgeShade > 0.01) {
+            ctx.fillStyle = `rgba(0, 0, 0, ${edgeShade.toFixed(3)})`;
+            ctx.fillRect(dx, dy, dw, dh);
+          }
+        }
+      }
+    }
+
     function drawCoverImage(img, targetW, targetH) {
       const scale = Math.max(targetW / img.width, targetH / img.height);
       const dw = img.width * scale;
@@ -827,23 +1145,43 @@
         drawCoverImage(bgImage, w, h);
       }
 
+      if (!exportMode) {
+        drawPerspectiveGrid(w, h);
+      }
+
       items.forEach((it, idx) => {
         ctx.save();
-        ctx.translate(it.x, it.y);
+        const parallaxX = cameraActive ? deviceTilt.gamma * 0.35 : 0;
+        const parallaxY = cameraActive ? deviceTilt.beta * 0.25 : 0;
+
+        ctx.translate(it.x + parallaxX, it.y + parallaxY);
         ctx.rotate((it.rotation * Math.PI) / 180);
         ctx.scale(it.flipX ? -it.scale : it.scale, it.scale);
         ctx.globalAlpha = it.alpha / 100;
         ctx.filter = `brightness(${it.brightness}%)`;
 
-        if (it.shadow) {
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
-          ctx.shadowBlur = 24;
-          ctx.shadowOffsetY = 14;
-        }
-
         const iw = it.canvas.width;
         const ih = it.canvas.height;
-        ctx.drawImage(it.canvas, -iw / 2, -ih / 2);
+
+        if (it.shadow && it.shadowDepth > 0) {
+          const sAlpha = (it.shadowDepth / 100) * 0.55;
+          ctx.save();
+          ctx.filter = 'none';
+          const grad = ctx.createRadialGradient(0, ih * 0.44, iw * 0.05, 0, ih * 0.44, iw * 0.48);
+          grad.addColorStop(0, `rgba(0, 0, 0, ${sAlpha})`);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(0, ih * 0.45, iw * 0.45, ih * 0.11, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.shadowColor = `rgba(0, 0, 0, ${sAlpha * 0.85})`;
+          ctx.shadowBlur = 22;
+          ctx.shadowOffsetY = 12;
+        }
+
+        drawVolumetricItem(it);
 
         if (!exportMode && idx === selectedIndex) {
           ctx.shadowColor = 'transparent';
@@ -851,8 +1189,10 @@
           ctx.globalAlpha = 0.85;
           ctx.strokeStyle = '#ff4d6d';
           ctx.lineWidth = 2 / it.scale;
-          ctx.setLineDash([8 / it.scale, 6 / it.scale]);
-          ctx.strokeRect(-iw / 2, -ih / 2, iw, ih);
+          ctx.setLineDash([7 / it.scale, 5 / it.scale]);
+          const foreshortenX = Math.max(0.35, Math.cos((it.yaw * Math.PI) / 180));
+          const boxW = iw * foreshortenX;
+          ctx.strokeRect(-boxW / 2, -ih / 2, boxW, ih);
         }
         ctx.restore();
       });
@@ -862,6 +1202,10 @@
     const rotSlider = document.getElementById('rotSlider');
     const brightSlider = document.getElementById('brightSlider');
     const alphaSlider = document.getElementById('alphaSlider');
+    const yawSlider = document.getElementById('yawSlider');
+    const tiltSlider = document.getElementById('tiltSlider');
+    const wrapSlider = document.getElementById('wrapSlider');
+    const shadowDepthSlider = document.getElementById('shadowDepthSlider');
     const cutWhiteBtn = document.getElementById('cutWhiteBtn');
     const shadowBtn = document.getElementById('shadowBtn');
 
@@ -876,6 +1220,16 @@
       document.getElementById('brightVal').textContent = it.brightness + '%';
       alphaSlider.value = it.alpha;
       document.getElementById('alphaVal').textContent = it.alpha + '%';
+
+      yawSlider.value = it.yaw;
+      document.getElementById('yawVal').textContent = it.yaw + '°';
+      tiltSlider.value = it.tilt;
+      document.getElementById('tiltVal').textContent = it.tilt + '°';
+      wrapSlider.value = it.wrap;
+      document.getElementById('wrapVal').textContent = it.wrap + '%';
+      shadowDepthSlider.value = it.shadowDepth;
+      document.getElementById('shadowDepthVal').textContent = it.shadowDepth + '%';
+
       cutWhiteBtn.classList.toggle('active', it.bgRemoved);
       shadowBtn.classList.toggle('active', it.shadow);
     }
@@ -912,13 +1266,47 @@
       render();
     });
 
+    yawSlider.addEventListener('input', () => {
+      const it = items[selectedIndex];
+      if (!it) return;
+      it.yaw = Number(yawSlider.value);
+      document.getElementById('yawVal').textContent = yawSlider.value + '°';
+      render();
+    });
+
+    tiltSlider.addEventListener('input', () => {
+      const it = items[selectedIndex];
+      if (!it) return;
+      it.tilt = Number(tiltSlider.value);
+      document.getElementById('tiltVal').textContent = tiltSlider.value + '°';
+      render();
+    });
+
+    wrapSlider.addEventListener('input', () => {
+      const it = items[selectedIndex];
+      if (!it) return;
+      it.wrap = Number(wrapSlider.value);
+      document.getElementById('wrapVal').textContent = wrapSlider.value + '%';
+      render();
+    });
+
+    shadowDepthSlider.addEventListener('input', () => {
+      const it = items[selectedIndex];
+      if (!it) return;
+      it.shadowDepth = Number(shadowDepthSlider.value);
+      it.shadow = it.shadowDepth > 0;
+      document.getElementById('shadowDepthVal').textContent = shadowDepthSlider.value + '%';
+      syncSliders();
+      render();
+    });
+
     cutWhiteBtn.addEventListener('click', () => {
       const it = items[selectedIndex];
       if (!it) return showToast('Сначала добавьте вещь или мебель');
       removeBackdropFloodFill(it);
       syncSliders();
       render();
-      showToast(it.bgRemoved ? 'Светлый фон удалён' : 'Исходный фон возвращён');
+      showToast(it.bgRemoved ? 'Светлый фон убран' : 'Исходный фон возвращён');
     });
 
     document.getElementById('flipBtn').addEventListener('click', () => {
@@ -932,6 +1320,7 @@
       const it = items[selectedIndex];
       if (!it) return;
       it.shadow = !it.shadow;
+      if (it.shadow && it.shadowDepth === 0) it.shadowDepth = 45;
       syncSliders();
       render();
     });
@@ -1012,7 +1401,7 @@
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const dist = Math.hypot(dx, dy);
-        const nextScale = Math.min(2.4, Math.max(0.2, initialPinchScale * (dist / initialPinchDist)));
+        const nextScale = Math.min(2.4, Math.max(0.15, initialPinchScale * (dist / initialPinchDist)));
         items[selectedIndex].scale = nextScale;
         syncSliders();
         render();
@@ -1023,7 +1412,6 @@
       initialPinchDist = null;
     });
 
-    // Локальная Копилка (IndexedDB)
     const DB_NAME = 'TryOnStashDB';
     const STORE = 'looks';
     let db = null;
@@ -1074,7 +1462,7 @@
       grid.innerHTML = '';
 
       if (!list.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 0;font-size:13px;">В копилке пока пусто. Сделайте примерку и нажмите «💾 В копилку».</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 0;font-size:13px;">В копилке пока пусто. Сделайте примерку и нажмите «В копилку».</div>';
         return;
       }
 
@@ -1086,7 +1474,7 @@
           <div class="stash-info">
             <div class="stash-title">${item.title}</div>
             <div class="stash-meta">
-              <span>${item.mode === 'clothes' ? '👕 Образ' : '🛋 Комната'} • ${item.date}</span>
+              <span>${item.mode === 'clothes' ? 'Образ' : 'Комната'} • ${item.date}</span>
               <button class="stash-del">Удалить</button>
             </div>
           </div>
@@ -1101,7 +1489,7 @@
             updateEmptyHint();
             render();
             closeStash();
-            showToast('Загружено на экран для сравнения');
+            showToast('Загружено на экран');
           };
           img.src = item.image;
         });
@@ -1118,7 +1506,7 @@
         return showToast('Сначала добавьте фото или вещь');
       }
       render(true);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
       render(false);
 
       const label = currentMode === 'clothes' ? 'Примерка образа' : 'Примерка в комнате';
@@ -1132,7 +1520,7 @@
         image: dataUrl
       });
       await refreshStashUI();
-      showToast('Сохранено в копилку!');
+      showToast('Сохранено в копилку');
     });
 
     const stashDrawer = document.getElementById('stashDrawer');
